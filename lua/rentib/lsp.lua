@@ -45,47 +45,6 @@ vim.lsp.config("LuaLS", {
     }
 })
 
-vim.lsp.config("texlab", {
-    cmd = { "texlab" },
-    filetypes = { "tex", "plaintex", "bib" },
-    root_markers = { ".git" },
-    settings = {
-        texlab = {
-            chktex = {
-                onOpenAndSave = false,
-                onEdit = false,
-            },
-            diagnosticsDelay = 300,
-            latexFormatter = 'latexindent',
-            latexindent = {
-                ['local'] = nil, -- local is a reserved keyword
-                modifyLineBreaks = false,
-            },
-            bibtexFormatter = 'texlab',
-            formatterLineLength = 80,
-        }
-    }
-})
-
-vim.lsp.config("ltex-plus", {
-    cmd = { "ltex-ls-plus" },
-    filetypes = { "bib", "markdown", "plaintex", "tex" },
-    root_markers = { ".git" },
-    settings = {
-        ltex = {
-            enabled = { "bib", "markdown", "plaintex", "tex" },
-            language = "en-GB",
-            -- language = "pl-PL",
-            additionalRules = {
-                enablePickyRules = true,
-                motherTongue = "pl-PL",
-            },
-            -- completionEnabled = true,
-            checkFrequency = "save",
-        },
-    },
-})
-
 vim.lsp.config("basedpyright", {
     cmd = { "basedpyright-langserver", "--stdio" },
     filetypes = { "python" },
@@ -119,44 +78,6 @@ vim.lsp.config("ruff", {
 vim.lsp.config("bash-language-server", {
     cmd = { "bash-language-server", "start" },
     filetypes = { "sh", "bash", "zsh" },
-})
-
-vim.lsp.config("harper", {
-    cmd = { "harper", "--stdio" },
-    filetypes = { "gitcommit", "typst" },
-    root_markers = { ".git" },
-    settings = {
-        ["harper"] = {
-            userDictPath = "",
-            fileDictPath = "",
-            linters = {
-                AnA = true,
-                BoringWords = true,
-                CorrectNumberSuffix = true,
-                LinkingVerbs = false,
-                LongSentences = true,
-                Matcher = true,
-                NoOxfordComma = false,
-                RepeatedWords = true,
-                SentenceCapitalization = true,
-                Spaces = true,
-                SpellCheck = true,
-                SpelledNumbers = true,
-                UnclosedQuotes = true,
-                UseGenitive = true,
-                WrongQuotes = false,
-            },
-            codeActions = {
-                ForceStable = false,
-            },
-            markdown = {
-                IgnoreLinkTitle = false,
-            },
-            diagnosticSeverity = "hint",
-            isolateEnglish = true,
-            dialect = "British", -- American/British
-        }
-    },
 })
 
 vim.lsp.config("tinymist", {
@@ -245,12 +166,9 @@ vim.lsp.config("cssls", {
 vim.lsp.enable({
     "clangd",
     "LuaLS",
-    "texlab",
-    -- "ltex-plus",
     "basedpyright",
     "ruff",
     "bash-language-server",
-    "harper",
     "tinymist",
     "gopls",
     "golangci_lint_lsp",
