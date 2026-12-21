@@ -1,9 +1,5 @@
 vim.g.c_syntax_for_h       = true -- .h files are c not cpp
 
-vim.opt.filetype.plugin    = true
-vim.opt.filetype.indent    = true
-
-vim.o.fileencoding         = "utf-8"
 vim.o.spelllang            = "pl,en"
 vim.o.spelloptions         = "camel"
 
@@ -11,14 +7,12 @@ vim.opt.backupdir:remove(".")
 vim.o.backup     = true
 vim.o.swapfile   = false
 vim.o.undofile   = true
-vim.o.autoread   = true
 
-vim.o.backspace  = "indent,eol,start"
 vim.o.confirm    = true
 
 vim.o.updatetime = 250
 
-vim.opt.completeopt:append({ "menuone", "preview", "popup", "fuzzy", "noinsert", "noselect" })
+vim.opt.completeopt:append({ "menuone", "fuzzy", "noinsert", "noselect" })
 vim.opt.wildignore:append({ "*.o" })
 vim.o.wildignorecase = true
 vim.o.wildmode       = "longest:full"
