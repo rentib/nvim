@@ -26,13 +26,6 @@ m.x('>', ">gv")
 m.t("<esc>", "<c-\\><c-n>")
 
 -- snippets
-vim.keymap.set({"i", "s"}, "<esc>", function()
-    if vim.snippet then
-        vim.snippet.stop()
-    end
-    return "<esc>"
-end, {expr = true, silent = true, noremap = true})
-
 local function snip_jump(key, direction)
     if vim.snippet.active({direction = direction}) then
         return string.format("<cmd>lua vim.snippet.jump(%d)<cr>", direction)
