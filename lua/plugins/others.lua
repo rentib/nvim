@@ -8,7 +8,7 @@ return {
     },
     { "tpope/vim-surround", keys = { "ys", "ds", "cs", { "S", mode = "x" } } },
     { "tpope/vim-rsi",      event = { "InsertEnter", "CmdLineEnter" } },
-    { "farmergreg/vim-lastplace" },
+    { "farmergreg/vim-lastplace", event = "BufReadPre" },
 
     { "stevearc/oil.nvim",       opts = {}  },
     { "stevearc/quicker.nvim",   opts = {}, ft = "qf" },
