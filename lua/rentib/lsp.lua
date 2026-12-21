@@ -13,7 +13,6 @@ vim.lsp.config("clangd", {
         "--header-insertion-decorators",
         "--offset-encoding=utf-16", -- copilot breaks it otherwise
         -- "--query-driver=/usr/bin/*gcc*", -- different compilers
-        "--suggest-missing-includes",
     },
     filetypes = { "c", "cpp", "cuda" },
     root_markers = { ".git", "compile_commands.json" },
@@ -64,10 +63,7 @@ vim.lsp.config("ruff", {
     filetypes = { "python" },
     root_markers = { "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "Pipfile", "ruff.toml", ".ruff.toml", ".git" },
     -- https://docs.astral.sh/ruff/
-    settings = {
-        indent_width = 4,
-        line_length = 80,
-    },
+    init_options = { settings = { lineLength = 80 } },
 })
 
 vim.lsp.config("bash-language-server", {
@@ -111,15 +107,12 @@ vim.lsp.config("golangci_lint_lsp", {
     init_options = {
         command = { "golangci-lint", "run", "--output.json.path=stdout", "--show-stats=false" }
     },
-    settings = {},
 })
 
-vim.filetype.add({ extension = { templ = "templ" } })
 vim.lsp.config("templ", {
     cmd = { "templ", "lsp" },
     filetypes = { "templ" },
     root_markers = { "go.work", "go.mod", ".git" },
-    settings = {},
 })
 
 vim.lsp.config("tailwindcss", {
@@ -162,7 +155,6 @@ vim.lsp.config("yaml-language-server", {
     cmd = { "yaml-language-server", "--stdio" },
     filetypes = { "yaml" },
     root_markers = { ".git" },
-    settings = {},
 })
 
 vim.lsp.enable({
