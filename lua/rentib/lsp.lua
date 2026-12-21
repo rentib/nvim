@@ -1,10 +1,5 @@
 vim.lsp.config("*", {
-    capabilities = vim.tbl_deep_extend(
-        "force",
-        require("blink.cmp").get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities()),
-        -- vim.lsp.protocol.make_client_capabilities(),
-        { textDocument = { completion = { completionItem = { snippetSupport = false } } } }
-    ),
+    capabilities = { textDocument = { completion = { completionItem = { snippetSupport = false } } } },
     root_markers = { ".git" },
 })
 
