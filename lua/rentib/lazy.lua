@@ -19,7 +19,7 @@ require("lazy").setup({
     defaults = { lazy = false },
     install = { colorscheme = { "gruvbox-material", "retrobox" } },
     checker = { enabled = false },
-    change_detection = { notify = false },
+    change_detection = { enabled = false },
     performance = {
         rtp = {
             disabled_plugins = {
