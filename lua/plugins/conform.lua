@@ -1,23 +1,20 @@
 return {
     "stevearc/conform.nvim",
-    cmd = { "Format", "ConformInfo" },
+    cmd = { "ConformInfo" },
+    opts = {
+        formatters_by_ft = {
+            c      = { "clang-format" },
+            cpp    = { "clang-format" },
+            json   = { "jq" },
+            sh     = { "shfmt" },
+            css    = { "prettier" },
+            python = { "ruff_format" },
+            templ  = { "templ", "prettier" },
+        },
+        default_format_opts = { lsp_format = "fallback" },
+    },
     init = function()
         vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
-    end,
-    config = function()
-        local conform = require("conform")
-
-        conform.setup({
-            formatters_by_ft = {
-                c      = { "clang-format" },
-                cpp    = { "clang-format" },
-                json   = { "jq" },
-                sh     = { "shfmt" },
-                css    = { "prettier" },
-                python = { "ruff_format" },
-                templ  = { "templ", "prettier" },
-            },
-        })
 
         vim.api.nvim_create_user_command("Format", function(args)
             local range = nil
@@ -28,7 +25,7 @@ return {
                     ["end"] = { args.line2, end_line:len() },
                 }
             end
-            conform.format({ async = true, lsp_format = "fallback", range = range })
+            require("conform").format({ async = true, range = range })
         end, { range = true })
-    end
+    end,
 }
