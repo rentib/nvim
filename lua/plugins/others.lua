@@ -1,5 +1,11 @@
 return {
-    { "tpope/vim-fugitive", cmd = { "G" } },
+    {
+        "tpope/vim-fugitive",
+        cmd = {
+            "G", "Git", "Gdiffsplit", "Gvdiffsplit", "Ghdiffsplit", "Gread", "Gwrite", "Gedit", "Gsplit", "Gvsplit",
+            "Ggrep", "Gclog", "GMove", "GRename", "GDelete", "GBrowse",
+        },
+    },
     { "tpope/vim-surround", keys = { "ys", "ds", "cs", { "S", mode = "x" } } },
     { "tpope/vim-rsi",      event = { "InsertEnter", "CmdLineEnter" } },
     { "farmergreg/vim-lastplace" },
