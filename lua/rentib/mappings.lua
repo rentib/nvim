@@ -17,11 +17,11 @@ end, { expr = true })
 
 m.n("<m-j>", ":m+1<cr>")
 m.n("<m-k>", ":m-2<cr>")
-m.v("<m-j>", ":m'>+<cr>gv=gv")
-m.v("<m-k>", ":m-2<cr>gv=gv")
+m.x("<m-j>", ":m'>+<cr>gv=gv")
+m.x("<m-k>", ":m-2<cr>gv=gv")
 
-m.v('<', "<gv")
-m.v('>', ">gv")
+m.x('<', "<gv")
+m.x('>', ">gv")
 
 m.t("<esc>", "<c-\\><c-n>")
 
