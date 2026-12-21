@@ -66,6 +66,7 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 vim.o.termguicolors = true
+vim.o.guicursor     = "n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20,t:block-TermCursor" -- no blinking
 
 vim.o.clipboard      = "unnamedplus"
 vim.o.mouse          = "n"
