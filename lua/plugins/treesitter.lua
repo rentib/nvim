@@ -3,77 +3,43 @@ return {
     build = ":TSUpdate",
     branch = "main",
     config = function()
-        -- https://github.com/vanaigr/neovim-config/blob/main/after/plugin/treesitter.lua
-        require('nvim-treesitter').setup({ install_dir = vim.fn.stdpath("data") .. '/parsers' })
+        require("nvim-treesitter").setup({ install_dir = vim.fn.stdpath("data") .. "/parsers" })
 
-        local parsers = require('nvim-treesitter.parsers')
-        local config = require('nvim-treesitter.config')
-        local install = require('nvim-treesitter.install')
-        local async = require('nvim-treesitter.async')
-
-        local pcall = copcall or pcall
-
-        local function getLoadingFiletype(buf)
-            local ok, value = pcall(vim.api.nvim_buf_get_var, buf, 'my_loading_filetype')
-            if not ok then
-                value = 0
+        local function start(buf, lang)
+            vim.treesitter.start(buf, lang)
+            if vim.treesitter.query.get(lang, "indents") then
+                vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
             end
-            return value
         end
 
-        local installing = nil
+        -- Upstream blocks in vim.wait when the same language is installed twice concurrently.
+        local pending = {}
 
-        ---@async
-        local function loadParser(buf)
-            local value = getLoadingFiletype(buf)
-            value = value + 1
-            vim.api.nvim_buf_set_var(buf, 'my_loading_filetype', value)
-
-            local filetype = vim.api.nvim_get_option_value('ft', { buf = buf })
-            if filetype == 'typescriptreact' then
-                filetype = 'tsx'
-            end
-
-            local parserInfo = parsers[filetype]
-            if parserInfo == nil then
-                return
-            end
-
-            local installed = config.get_installed('parsers')
-            local found = false
-            for _, name in ipairs(installed) do
-                if name == filetype then
-                    found = true
-                    break
-                end
-            end
-            if not found then
-                if installing then -- bug: it locks neovim if installing the same language twice
-                    pcall(async.await, installing)
-                end
-
-                installing = install.install({ filetype }, { summary = true })
-                if not async.await(installing) then
+        vim.api.nvim_create_autocmd("FileType", {
+            group = vim.api.nvim_create_augroup("rentib.treesitter", {}),
+            callback = function(args)
+                local buf, ft = args.buf, args.match
+                local lang = vim.treesitter.language.get_lang(ft)
+                if not lang then
                     return
                 end
-            end
-
-            if getLoadingFiletype(buf) ~= value then
-                return
-            end
-
-            vim.treesitter.start(buf, filetype)
-            vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-        end
-
-        vim.api.nvim_create_autocmd('FileType', {
-            callback = function(args)
-                async.arun(function()
-                    local ok, err = pcall(loadParser, args.buf)
-                    if not ok then
-                        vim.notify('Error loading parser: ' .. err, vim.log.levels.ERROR)
+                if vim.treesitter.language.add(lang) then
+                    return start(buf, lang)
+                end
+                if pending[lang] or not require("nvim-treesitter.parsers")[lang] then
+                    return
+                end
+                pending[lang] = true
+                require("nvim-treesitter").install(lang):await(vim.schedule_wrap(function(err, ok)
+                    pending[lang] = nil
+                    if err then
+                        vim.notify("Failed to install treesitter parser " .. lang .. ": " .. err, vim.log.levels.ERROR)
                     end
-                end)
+                    -- install() already logs its own failures when ok is false
+                    if ok and vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].filetype == ft then
+                        start(buf, lang)
+                    end
+                end))
             end,
         })
     end,

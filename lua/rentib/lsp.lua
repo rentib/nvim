@@ -26,7 +26,7 @@ vim.lsp.config("LuaLS", {
     settings = {
         Lua = {
             workspace = {
-                library = vim.api.nvim_get_runtime_file("", true),
+                library = vim.list_extend({ vim.env.VIMRUNTIME }, vim.fn.glob(vim.fn.stdpath("data") .. "/lazy/*/lua", false, true)),
                 checkThirdParty = false,
             },
             runtime = { version = "LuaJIT" },
