@@ -12,7 +12,7 @@ return {
 
     { "stevearc/oil.nvim",       opts = {}  },
     { "stevearc/quicker.nvim",   opts = {}, ft = "qf" },
-    { "lewis6991/gitsigns.nvim", opts = {} },
+    { "lewis6991/gitsigns.nvim", opts = {}, event = { "BufReadPre", "BufNewFile" } },
 
     {
         "rentib/cliff.nvim",
