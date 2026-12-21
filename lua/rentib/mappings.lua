@@ -9,7 +9,7 @@ m.n("<c-q>", "<C-w>q")
 
 -- smart indentation with 'i',
 m.n('i', function()
-    if vim.v.count <= 1 and vim.fn.match(vim.fn.getline('.'), "\\v[^[:space:]]") == -1 then
+    if vim.v.count <= 1 and not vim.api.nvim_get_current_line():find("%S") then
         return "\"_cc"
     end
     return 'i'
