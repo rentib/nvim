@@ -8,7 +8,7 @@ return {
                 c      = { "clang-format" },
                 cpp    = { "clang-format" },
                 json   = { "jq" },
-                shell  = { "shfmt" },
+                sh     = { "shfmt" },
                 css    = { "prettier" },
                 python = { "ruff_format" },
                 templ  = { "templ", "prettier" },
