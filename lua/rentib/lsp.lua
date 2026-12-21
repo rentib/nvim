@@ -11,7 +11,6 @@ vim.lsp.config("clangd", {
         "--function-arg-placeholders=0",
         "--header-insertion=never",
         "--header-insertion-decorators",
-        "--offset-encoding=utf-16", -- copilot breaks it otherwise
         -- "--query-driver=/usr/bin/*gcc*", -- different compilers
     },
     filetypes = { "c", "cpp", "cuda" },
