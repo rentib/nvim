@@ -180,8 +180,6 @@ vim.lsp.enable({
     "yaml-language-server",
 })
 
-vim.cmd("command! LspStop lua vim.lsp.stop_client(vim.lsp.get_clients())")
-
 vim.api.nvim_create_autocmd('LspAttach', {
     callback = function(args)
         local client = vim.lsp.get_client_by_id(args.data.client_id)
