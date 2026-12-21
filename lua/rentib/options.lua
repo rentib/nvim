@@ -50,14 +50,20 @@ vim.opt.shortmess:append("c")
 
 vim.o.textwidth = 79
 vim.o.wrap      = false
-vim.cmd [[ au FileType * setlocal formatoptions=crqn1]jp ]] -- https://stackoverflow.com/questions/28375119/how-to-override-options-set-by-ftplugins-in-vim
 
 vim.o.sidescroll    = 1
 vim.o.scrolloff     = 7
 vim.o.sidescrolloff = 8
 
 vim.o.virtualedit   = "block"
-vim.cmd [[ au FileType * setlocal foldmethod=marker ]]
+-- override what ftplugins set
+vim.api.nvim_create_autocmd("FileType", {
+    group = vim.api.nvim_create_augroup("rentib.options", { clear = true }),
+    callback = function()
+        vim.opt_local.formatoptions = "crqn1]jp"
+        vim.opt_local.foldmethod = "marker"
+    end,
+})
 
 vim.o.termguicolors = true
 
