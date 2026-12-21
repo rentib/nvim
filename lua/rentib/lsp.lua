@@ -163,6 +163,13 @@ vim.lsp.config("cssls", {
     },
 })
 
+vim.lsp.config("yaml-language-server", {
+    cmd = { "yaml-language-server", "--stdio" },
+    filetypes = { "yaml" },
+    root_markers = { ".git" },
+    settings = {},
+})
+
 vim.lsp.enable({
     "clangd",
     "LuaLS",
@@ -175,6 +182,7 @@ vim.lsp.enable({
     "templ",
     "tailwindcss",
     "cssls",
+    "yaml-language-server",
 })
 
 vim.cmd("command! LspStop lua vim.lsp.stop_client(vim.lsp.get_clients())")
